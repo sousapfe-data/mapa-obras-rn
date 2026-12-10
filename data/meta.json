@@ -1,0 +1,106 @@
+{
+ "data_leitura": "2026-12-04",
+ "gerado_em": "2026-12-10 05:44",
+ "eixos": {
+  "0": "Sem eixo na planilha",
+  "1": "Eixo 1 – Gestão Fiscal, Orçamento e Finanças Públicas",
+  "2": "Eixo 2 – Gestão Administrativa e Organização do Estado",
+  "3": "Eixo 3 – Políticas Públicas e Serviços Essenciais",
+  "4": "Eixo 4 – Infraestrutura, Investimentos e Desenvolvimento",
+  "5": "Eixo 5 – Assuntos Jurídicos e Compromissos Institucionais",
+  "6": "Eixo 6 – Planejamento Governamental e Gestão de Resultados"
+ },
+ "orgaos": {
+  "ARSEP": "Agência Reguladora de Serviços Públicos do RN",
+  "CAERN": "Companhia de Águas e Esgotos do RN",
+  "CBM/RN": "Corpo de Bombeiros Militar do RN",
+  "CEASA": "Centrais de Abastecimento do RN",
+  "CEHAB": "Companhia Estadual de Habitação e Desenvolvimento",
+  "DER": "Departamento de Estradas de Rodagem",
+  "DETRAN": "Departamento Estadual de Trânsito do RN",
+  "EMATER": "Instituto de Assistência Técnica e Extensão Rural do RN",
+  "EMPROTUR": "Empresa Potiguar de Promoção Turística",
+  "FJA": "Fundação José Augusto",
+  "FUNDASE": "Fundação de Atendimento Socioeducativo do RN",
+  "GAC": "Gabinete Civil do Governo do Estado",
+  "GVG": "Gabinete do Vice-Governador (Vice-Governadoria)",
+  "IDEMA": "Instituto de Desenvolvimento Sustentável e Meio Ambiente do RN",
+  "IDIARN": "Instituto de Defesa e Inspeção Agropecuária do RN",
+  "IFESP": "Instituto de Formação de Professores Presidente Kennedy",
+  "IGARN": "Instituto de Gestão das Águas do RN",
+  "ITEP": "Polícia Científica do RN",
+  "PC/RN": "Polícia Civil do Estado do RN",
+  "PM-RN": "Polícia Militar do RN",
+  "POTIGAS": "Companhia Potiguar de Gás",
+  "SAPE": "Secretaria de Estado da Agricultura, da Pecuária e da Pesca",
+  "SEAD": "Secretaria de Estado da Administração",
+  "SEAP": "Secretaria de Estado da Administração Penitenciária",
+  "SECULT": "Secretaria de Estado da Cultura",
+  "SEDEC": "Secretaria de Estado do Desenvolvimento Econômico, da Ciência, da Tecnologia e da Inovação",
+  "SEDRAF": "Secretaria de Estado do Desenvolvimento Rural e da Agricultura Familiar",
+  "SEEC": "Secretaria de Estado da Educação, do Esporte e do Lazer",
+  "SEFAZ": "Secretaria de Estado da Fazenda",
+  "SEMARH": "Secretaria de Estado do Meio Ambiente e dos Recursos Hídricos",
+  "SEMJIDH": "Secretaria de Estado das Mulheres, da Juventude, da Igualdade Racial e dos Direitos Humanos",
+  "SESAP": "Secretaria de Estado da Saúde Pública",
+  "SESED": "Secretaria de Estado da Segurança Pública e da Defesa Social",
+  "SETHAS": "Secretaria de Estado do Trabalho, da Habitação e da Assistência Social",
+  "SETUR": "Secretaria de Estado do Turismo",
+  "SIN": "Secretaria de Estado da Infraestrutura",
+  "UERN": "Fundação Universidade do Estado do RN"
+ },
+ "totais": {
+  "obras": 423,
+  "nao_localizadas": 25,
+  "varios_municipios": 17
+ },
+ "contagens": {
+  "situacao": {
+   "Em andamento": 335,
+   "Não informado": 26,
+   "Paralisada": 17,
+   "Não iniciada": 17,
+   "Outro": 13,
+   "Concluída": 8,
+   "Inacabada": 7
+  },
+  "tema": {
+   "Educação": 140,
+   "Saúde": 48,
+   "Cultura, esporte e turismo": 47,
+   "Segurança, sistema prisional e socioeducativo": 44,
+   "Recursos hídricos e saneamento": 35,
+   "Habitação": 35,
+   "Edificações administrativas e outros": 29,
+   "Rodovias e mobilidade": 27,
+   "Desenvolvimento econômico, rural e inovação": 18
+  },
+  "intervencao": {
+   "Manutenção": 136,
+   "Construção ou implantação": 131,
+   "Reforma, ampliação ou recuperação": 129,
+   "Outros serviços": 13,
+   "Projeto": 6,
+   "Fiscalização e supervisão": 5,
+   "Não informado": 3
+  },
+  "faixa_execucao": {
+   "0 a 24,9%": 151,
+   "75 a 99,9%": 109,
+   "50 a 74,9%": 74,
+   "25 a 49,9%": 53,
+   "Sem informação": 24,
+   "100% (fisicamente concluída)": 12
+  },
+  "abrangencia": {
+   "Um município": 381,
+   "Não localizada": 25,
+   "Vários municípios": 17
+  }
+ },
+ "fontes": {
+  "obras": "Monitor da Transição RN — data/obras.json, eixos.json, mun_refs.json, pastas.json (formulários do Relatório Consolidado Setorial, art. 4º da IN)",
+  "malha_municipal": "IBGE — malha municipal do RN (geodata-br, tbrugz, CC0 1.0)",
+  "ufs": "IBGE — malha municipal do Brasil dissolvida por UF (geodata-br, tbrugz, CC0 1.0)"
+ }
+}

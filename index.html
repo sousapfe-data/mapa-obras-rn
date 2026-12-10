@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa das Obras · Transição RN</title>
+<meta name="description" content="Mapa temático das obras informadas pelos órgãos do Governo do RN no Relatório Consolidado Setorial da transição 2026, com filtros por eixo e exportação em PDF e JPEG.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%232f62a8%22/%3E%3Cpath d=%22M16 2a14 14 0 0 1 14 14H16z%22 fill=%22%23c8473a%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/mapa.css?v=20261210">
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="brand">
+      <img src="assets/logo-control.png" alt="Governo do Estado do Rio Grande do Norte · Controladoria Geral do Estado – CONTROL" width="132" height="62">
+      <div>
+        <span class="eyebrow"><i></i>Governo do RN · Transição 2026 · Art. 4º da IN</span>
+        <h1>Mapa das Obras</h1>
+        <p class="muted" style="margin:0">Obras informadas pelos órgãos no Relatório Consolidado Setorial, agregadas por município.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="head-acts">
+      <a class="btn" href="https://felipemechatronics.github.io/monitor-transicao-rn/" target="_blank" rel="noopener">Monitor da Transição ↗</a>
+      <a class="btn" href="docs/METODOLOGIA.md" data-doc="docs/METODOLOGIA.md" target="_blank" rel="noopener">Metodologia</a>
+      <button class="btn" id="btn-link" type="button" title="Copiar o link com os filtros atuais">Copiar link do recorte</button>
+      <button class="btn pri" id="btn-exportar" type="button">Exportar PDF / JPEG</button>
+    </div>
+  </header>
+
+  <div id="carregando" class="load">Carregando dados…</div>
+
+  <div class="grid" id="app" hidden>
+    <aside class="side" aria-label="Filtros">
+      <h2>Filtros <button class="btn sm" id="btn-limpar" type="button">Limpar</button></h2>
+      <div class="presets" id="presets"></div>
+      <label class="fld" style="margin-bottom:8px"><span>Buscar (objeto, órgão, município, SEI, contrato)</span>
+        <input type="search" id="f-busca" placeholder="ex.: escola, hospital, Caicó"></label>
+      <details class="f" open><summary>Eixo</summary><div id="f-eixos"></div></details>
+      <details class="f" open><summary>Órgão responsável</summary>
+        <div class="acts"><a data-all="orgaos">todos</a><a data-none="orgaos">nenhum</a></div>
+        <div class="scroll" id="f-orgaos"></div></details>
+      <details class="f" open><summary>Situação</summary><div id="f-situacoes"></div></details>
+      <details class="f"><summary>Área temática</summary>
+        <div class="acts"><a data-all="temas">todas</a><a data-none="temas">nenhuma</a></div><div id="f-temas"></div></details>
+      <details class="f"><summary>Tipo de intervenção</summary>
+        <div class="acts"><a data-all="intervencoes">todos</a><a data-none="intervencoes">nenhum</a></div><div id="f-intervencoes"></div></details>
+      <details class="f" open><summary>Execução física</summary>
+        <div class="row2" style="margin-top:6px">
+          <label>Mínimo (%)<input type="number" id="f-emin" min="0" max="100" step="1"></label>
+          <label>Máximo (%)<input type="number" id="f-emax" min="0" max="100" step="1"></label>
+        </div>
+        <input type="range" id="f-emin-r" min="0" max="100" step="1" aria-label="Execução mínima">
+        <label class="opt"><input type="checkbox" id="f-esem"><span class="lb">Incluir obras sem execução informada</span></label>
+      </details>
+      <details class="f" open><summary>Prazo</summary>
+        <div class="row2" style="margin-top:6px">
+          <label>De<input type="date" id="f-pde"></label>
+          <label>Até<input type="date" id="f-pate"></label>
+        </div>
+        <div class="radios" id="f-pv">
+          <label><input type="radio" name="pv" value="todos"> Todos</label>
+          <label><input type="radio" name="pv" value="vencidos"> Vencidos</label>
+          <label><input type="radio" name="pv" value="a_vencer"> A vencer</label>
+        </div>
+        <label class="opt"><input type="checkbox" id="f-psem"><span class="lb">Incluir obras sem prazo informado</span></label>
+        <p class="muted" style="margin:2px 0 0" id="f-pref"></p>
+      </details>
+      <details class="f"><summary>Valor total</summary>
+        <div class="row2" style="margin-top:6px">
+          <label>A partir de (R$ mi)<input type="number" id="f-vmin" min="0" step="0.1"></label>
+          <label>Até (R$ mi)<input type="number" id="f-vmax" min="0" step="0.1"></label>
+        </div>
+      </details>
+      <details class="f" open><summary>Município</summary>
+        <select id="f-mun" style="margin-top:6px" aria-label="Município"></select>
+        <p class="muted" style="margin:4px 0 0">Também é possível clicar no mapa.</p>
+      </details>
+      <details class="f"><summary>Abrangência territorial</summary><div id="f-abrangencias"></div></details>
+    </aside>
+
+    <main class="main">
+      <div class="kpis" id="kpis"></div>
+
+      <section class="card" aria-label="Mapa">
+        <div class="toolbar">
+          <label class="fld"><span>Tamanho do símbolo</span><select id="v-tamanho"></select></label>
+          <label class="fld"><span>Setores do símbolo</span><select id="v-composicao"></select></label>
+          <label class="fld" style="min-width:240px"><span>Fundo dos municípios</span><select id="v-coropleta"></select></label>
+          <label class="fld"><span>Rótulos</span><select id="v-rotulos">
+            <option value="polos">Municípios-polo</option><option value="obras">Municípios com obras</option><option value="nenhum">Nenhum</option></select></label>
+          <label class="chk"><input type="checkbox" id="v-fixa"> Escala fixa entre recortes</label>
+        </div>
+        <div class="mapgrid">
+          <div class="mapbox" id="mapbox">
+            <svg id="mapa" role="img" aria-label="Mapa do Rio Grande do Norte com as obras por município"></svg>
+            <div class="zoomctl">
+              <button type="button" id="z-mais" title="Aproximar" aria-label="Aproximar">+</button>
+              <button type="button" id="z-menos" title="Afastar" aria-label="Afastar">−</button>
+              <button type="button" id="z-reset" title="Estado inteiro" aria-label="Voltar ao estado inteiro">⤢</button>
+            </div>
+          </div>
+          <aside class="legside" aria-label="Legenda"><h3>Legenda</h3><svg id="legenda" width="240"></svg></aside>
+        </div>
+        <div class="statusbar"><span id="coord">Passe o cursor sobre o mapa para ver as coordenadas</span><span id="escala-txt"></span></div>
+      </section>
+
+      <section class="card det" id="detalhe" hidden></section>
+
+      <section class="card">
+        <div class="tblhead">
+          <h2 id="tbl-titulo">Obras no recorte</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn sm" id="btn-csv" type="button">Baixar CSV</button>
+            <button class="btn sm" id="btn-geojson" type="button">Baixar GeoJSON (municípios)</button>
+          </div>
+        </div>
+        <div class="tblwrap"><table class="obras" id="tabela"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot-doc" id="rodape"></footer>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+
+<dialog id="dlg-exp" aria-label="Exportar mapa">
+  <form method="dialog" class="dlg" id="form-exp">
+    <div class="opts">
+      <h2>Exportar mapa</h2>
+      <p class="muted" style="margin:0">O arquivo sai com os filtros e a simbolização que estão na tela.</p>
+      <label class="fld"><span>Formato</span><select id="e-formato">
+        <option value="pdf">PDF vetorial</option><option value="jpeg">JPEG</option></select></label>
+      <label class="fld"><span>Papel</span><select id="e-papel">
+        <option value="A4L">A4 paisagem (297 × 210 mm)</option><option value="A4P">A4 retrato (210 × 297 mm)</option>
+        <option value="A3L">A3 paisagem (420 × 297 mm)</option><option value="A3P">A3 retrato (297 × 420 mm)</option></select></label>
+      <label class="fld"><span>Extensão</span><select id="e-ext">
+        <option value="estado">Estado inteiro</option><option value="vista">Vista atual da tela</option></select></label>
+      <label class="fld" id="e-dpi-l"><span>Resolução (JPEG)</span><select id="e-dpi">
+        <option value="150">150 dpi</option><option value="200" selected>200 dpi</option><option value="300">300 dpi</option></select></label>
+      <label class="fld"><span>Título</span><input type="search" id="e-titulo"></label>
+      <label class="fld"><span>Elaboração (autor/órgão)</span><input type="search" id="e-autor" placeholder="ex.: CONTROL/RN – Equipe de transição"></label>
+      <label class="fld"><span>Nota (opcional)</span><textarea id="e-nota" rows="2"></textarea></label>
+      <label class="opt" id="e-tab-l"><input type="checkbox" id="e-tabela" checked><span class="lb">Anexar a lista de obras do recorte (páginas seguintes do PDF)</span></label>
+      <div class="foot">
+        <button class="btn" value="cancel" formnovalidate>Fechar</button>
+        <button class="btn pri" id="e-gerar" type="button">Gerar arquivo</button>
+      </div>
+      <p class="muted" id="e-status" style="margin:0"></p>
+    </div>
+    <div class="prev" id="e-prev"></div>
+  </form>
+</dialog>
+
+<script>window.MO_VERSAO='20261210a';</script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/proj4.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/svg2pdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="js/config.js?v=20261210a"></script>
+<script src="js/dados.js?v=20261210a"></script>
+<script src="js/carto.js?v=20261210a"></script>
+<script src="js/exportar.js?v=20261210a"></script>
+<script src="js/app.js?v=20261210a"></script>
+</body>
+</html>
